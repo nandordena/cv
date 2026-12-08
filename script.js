@@ -408,6 +408,19 @@ cv = [
     ,url:'https://github.com/nandordena/twilio-video.js'
     ,category:'it,dev'
   }//Twilio Video
+ ,{
+   position:'AdventOfCode 2026'
+   ,category:'it,dev'
+   ,date:'2026-12-01'
+   ,description:`Desarrollo independiente personal
+     Ejercicio de aprendizaje de desarrollo con IA en .NET
+     Uso de C# Js Y HTML para resolver los acertijos de adventofcode.com/2026`
+   ,skills:'JavaScript,Html,ASP'
+   ,newSkills:'.NET, C#'
+   ,type:'course'
+   ,url:"https://github.com/nandordena/AdventOfCode26"
+   ,image:'https://i.ibb.co/BRWVrt4/Captura-de-pantalla-2026-09-04-230910.png'
+ }//Advent 2026
 ];
 
 // config
@@ -504,12 +517,18 @@ printFormalHistory = (filter)=>{
    const image = a.image
      ? `<img class="formal-image" src="${a.image}" alt="" loading="lazy">`
      : '<span class="formal-image-placeholder" aria-hidden="true"></span>';
+   const linkedImage = a.url && a.image
+     ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer">${image}</a>`
+     : image;
+   const title = a.url
+     ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.position}</a>`
+     : a.position;
    const html = `
      <article class="formal-entry" data-type="${a.type ?? 'employment'}">
-       ${image}
+       ${linkedImage}
        <div class="formal-entry-content">
          <div class="formal-entry-header">
-           <h3>${a.position}</h3>
+           <h3>${title}</h3>
            <span class="formal-date">${dateRange}</span>
          </div>
          <span class="formal-type">${isTrainingEntry(a) ? 'Formación' : typeLabels[a.type] ?? 'Experiencia'}</span>
